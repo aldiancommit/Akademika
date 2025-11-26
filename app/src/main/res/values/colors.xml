@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="dark_background">#191925</color>
+    <color name="dark_surface">#222230</color>
+
+    <color name="glass_card_bg">#1AFFFFFF</color>
+    <color name="glass_card_stroke">#4DFFFFFF</color>
+
+    <color name="bright_accent">#A076F9</color>
+
+    <color name="bright_text_primary">#FFFFFF</color>
+    <color name="bright_text_secondary">#D0D0E0</color>
+</resources>

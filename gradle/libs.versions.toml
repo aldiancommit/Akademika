@@ -1,0 +1,50 @@
+[versions]
+# Plugin
+agp = "8.13.0" # Versi Android Gradle Plugin (sesuaikan jika perlu)
+kotlin = "1.9.0" # Versi Kotlin (untuk KAPT)
+
+# AndroidX Core & UI
+androidxCore = "1.13.1"
+androidxAppCompat = "1.7.1"
+androidxActivity = "1.9.0" # Sedikit diturunkan dari 1.11 untuk stabilitas
+androidxFragment = "1.7.1"
+androidxConstraintLayout = "2.1.4" # Versi stabil
+googleMaterial = "1.12.0"
+
+# Lifecycle (ViewModel & LiveData)
+androidxLifecycle = "2.7.0"
+
+# Room
+androidxRoom = "2.6.1"
+
+# Testing
+junit = "4.13.2"
+androidxTestExtJunit = "1.1.5" # Versi stabil
+androidxEspressoCore = "3.5.1" # Versi stabil
+
+[libraries]
+# AndroidX Core & UI
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "androidxCore" } # Gunakan -ktx jika ada kode Kotlin, atau -core saja
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "androidxAppCompat" }
+androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "androidxActivity" }
+androidx-fragment = { group = "androidx.fragment", name = "fragment", version.ref = "androidxFragment" }
+androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "androidxConstraintLayout" }
+google-material = { group = "com.google.android.material", name = "material", version.ref = "googleMaterial" }
+
+# Lifecycle (ViewModel & LiveData)
+androidx-lifecycle-viewmodel = { group = "androidx.lifecycle", name = "lifecycle-viewmodel", version.ref = "androidxLifecycle" }
+androidx-lifecycle-livedata = { group = "androidx.lifecycle", name = "lifecycle-livedata", version.ref = "androidxLifecycle" }
+
+# Room
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "androidxRoom" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "androidxRoom" }
+
+# Testing
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestExtJunit" }
+androidx-test-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "androidxEspressoCore" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-kapt = { id = "org.jetbrains.kotlin.kapt", version.ref = "kotlin" }
