@@ -1,8 +1,9 @@
-package com.example.akademika.ui.dashboard;
+package com.example.akademika.ui.matakuliah;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
@@ -12,25 +13,26 @@ import com.example.akademika.data.local.entity.MataKuliah;
 import com.google.android.material.chip.Chip;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class MataKuliahAdapter extends RecyclerView.Adapter<MataKuliahAdapter.MataKuliahViewHolder> {
 
-    private final List<MataKuliah> listMataKuliah = new ArrayList<>();
+    private List<MataKuliah> listMataKuliah = new ArrayList<>();
     private OnItemClickCallback onItemClickCallback;
-    private OnItemLongClickCallback onItemLongClickCallback;
+    private OnItemLongClickCallback onItemLongClickCallback; // ⬅️ DITAMBAHKAN KEMBALI DARI FRAGMENT
+
+    public void setListMataKuliah(List<MataKuliah> listMataKuliah) {
+        this.listMataKuliah = listMataKuliah;
+        notifyDataSetChanged();
+    }
 
     public void setOnItemClickCallback(OnItemClickCallback onItemClickCallback) {
         this.onItemClickCallback = onItemClickCallback;
     }
 
+    // ⬅️ METHOD BARU
     public void setOnItemLongClickCallback(OnItemLongClickCallback onItemLongClickCallback) {
         this.onItemLongClickCallback = onItemLongClickCallback;
-    }
-
-    public void setListMataKuliah(List<MataKuliah> listMataKuliah) {
-        this.listMataKuliah.clear();
-        this.listMataKuliah.addAll(listMataKuliah);
-        notifyDataSetChanged();
     }
 
     @NonNull
@@ -44,11 +46,14 @@ public class MataKuliahAdapter extends RecyclerView.Adapter<MataKuliahAdapter.Ma
     public void onBindViewHolder(@NonNull MataKuliahViewHolder holder, int position) {
         MataKuliah mataKuliah = listMataKuliah.get(position);
         holder.bind(mataKuliah);
+
         holder.itemView.setOnClickListener(v -> {
             if (onItemClickCallback != null) {
-                onItemClickCallback.onItemClicked(listMataKuliah.get(holder.getAdapterPosition()));
+                onItemClickCallback.onItemClicked(mataKuliah);
             }
         });
+
+        // ⬅️ LOGIKA LONG CLICK DITAMBAHKAN KEMBALI
         holder.itemView.setOnLongClickListener(v -> {
             if (onItemLongClickCallback != null) {
                 onItemLongClickCallback.onItemLongClicked(listMataKuliah.get(holder.getAdapterPosition()));
@@ -62,59 +67,88 @@ public class MataKuliahAdapter extends RecyclerView.Adapter<MataKuliahAdapter.Ma
         return listMataKuliah.size();
     }
 
-    static class MataKuliahViewHolder extends RecyclerView.ViewHolder {
-        // Deklarasi semua View
-        private final TextView tvItemMatakuliah, tvItemRuang, tvItemDosen, tvItemWaktu,
-                tvBobotTugas, tvBobotUts, tvBobotUas;
-        private final Chip chipSks;
-        private final View progressTugas, progressUts, progressUas;
+    public class MataKuliahViewHolder extends RecyclerView.ViewHolder {
+        // TextViews
+        TextView tvNamaMatkul, tvDosen, tvWaktu, tvRuang;
+        Chip chipSKS;
 
-        MataKuliahViewHolder(@NonNull View itemView) {
+        // ProgressBar Views
+        View progressTugas, progressUTS, progressUAS;
+        TextView tvBobotTugas, tvBobotUTS, tvBobotUAS;
+
+        // Ikon Mata Kuliah
+        ImageView ivMatkulIcon;
+
+        public MataKuliahViewHolder(@NonNull View itemView) {
             super(itemView);
-            // Inisialisasi semua View menggunakan ID BARU dari item_matakuliah.xml
-            tvItemMatakuliah = itemView.findViewById(R.id.item_tv_nama_matkul);
-            chipSks = itemView.findViewById(R.id.item_chip_sks);
-            tvItemRuang = itemView.findViewById(R.id.item_tv_ruang);
-            tvItemDosen = itemView.findViewById(R.id.item_tv_dosen);
-            tvItemWaktu = itemView.findViewById(R.id.item_tv_waktu);
+            tvNamaMatkul = itemView.findViewById(R.id.item_tv_nama_matkul);
+            tvDosen = itemView.findViewById(R.id.item_tv_dosen);
+            tvWaktu = itemView.findViewById(R.id.item_tv_waktu);
+            tvRuang = itemView.findViewById(R.id.item_tv_ruang);
+            chipSKS = itemView.findViewById(R.id.item_chip_sks);
 
+            // ProgressBar
             progressTugas = itemView.findViewById(R.id.item_progress_tugas);
-            progressUts = itemView.findViewById(R.id.item_progress_uts);
-            progressUas = itemView.findViewById(R.id.item_progress_uas);
-
+            progressUTS = itemView.findViewById(R.id.item_progress_uts);
+            progressUAS = itemView.findViewById(R.id.item_progress_uas);
             tvBobotTugas = itemView.findViewById(R.id.item_tv_bobot_tugas);
-            tvBobotUts = itemView.findViewById(R.id.item_tv_bobot_uts);
-            tvBobotUas = itemView.findViewById(R.id.item_tv_bobot_uas);
+            tvBobotUTS = itemView.findViewById(R.id.item_tv_bobot_uts);
+            tvBobotUAS = itemView.findViewById(R.id.item_tv_bobot_uas);
+
+            // Ikon
+            ivMatkulIcon = itemView.findViewById(R.id.item_iv_matkul_icon);
         }
 
-        void bind(MataKuliah mataKuliah) {
-            // Mengisi data jadwal
-            tvItemMatakuliah.setText(mataKuliah.getNamaMataKuliah());
-            chipSks.setText(String.format("%d SKS", mataKuliah.getJumlahSKS()));
-            tvItemRuang.setText(mataKuliah.getRuang());
-            tvItemDosen.setText(mataKuliah.getNamaDosen().replace(", ", "\n").replace(",", "\n"));
-            tvItemWaktu.setText(mataKuliah.getWaktu());
+        public void bind(MataKuliah matkul) {
+            tvNamaMatkul.setText(matkul.getNamaMataKuliah());
 
-            // Mengatur bobot untuk Progress Bar
+            // 🟢 PERBAIKAN GETTER
+            tvDosen.setText(matkul.getNamaDosen());
+            tvWaktu.setText(matkul.getWaktu()); // Waktu sudah berisi Hari dan Jam
+            tvRuang.setText(matkul.getRuang());
+            chipSKS.setText(matkul.getJumlahSKS() + " SKS"); // Jumlah SKS
+
+            // Atur Bobot Penilaian
+            int bobotTugas = matkul.getBobotTugas();
+            int bobotUTS = matkul.getBobotUTS();
+            int bobotUAS = matkul.getBobotUAS();
+
+            tvBobotTugas.setText("Tugas: " + bobotTugas + "%");
+            tvBobotUTS.setText("UTS: " + bobotUTS + "%");
+            tvBobotUAS.setText("UAS: " + bobotUAS + "%");
+
+            // Atur lebar ProgressBar secara dinamis berdasarkan bobot
             LinearLayout.LayoutParams paramsTugas = (LinearLayout.LayoutParams) progressTugas.getLayoutParams();
-            paramsTugas.weight = mataKuliah.getBobotTugas();
+            paramsTugas.weight = bobotTugas;
             progressTugas.setLayoutParams(paramsTugas);
 
-            LinearLayout.LayoutParams paramsUts = (LinearLayout.LayoutParams) progressUts.getLayoutParams();
-            paramsUts.weight = mataKuliah.getBobotUTS();
-            progressUts.setLayoutParams(paramsUts);
+            LinearLayout.LayoutParams paramsUTS = (LinearLayout.LayoutParams) progressUTS.getLayoutParams();
+            paramsUTS.weight = bobotUTS;
+            progressUTS.setLayoutParams(paramsUTS);
 
-            LinearLayout.LayoutParams paramsUas = (LinearLayout.LayoutParams) progressUas.getLayoutParams();
-            paramsUas.weight = mataKuliah.getBobotUAS();
-            progressUas.setLayoutParams(paramsUas);
+            LinearLayout.LayoutParams paramsUAS = (LinearLayout.LayoutParams) progressUAS.getLayoutParams();
+            paramsUAS.weight = bobotUAS;
+            progressUAS.setLayoutParams(paramsUAS);
 
-            // Mengisi teks keterangan bobot
-            tvBobotTugas.setText(String.format("Tugas: %d%%", mataKuliah.getBobotTugas()));
-            tvBobotUts.setText(String.format("UTS: %d%%", mataKuliah.getBobotUTS()));
-            tvBobotUas.setText(String.format("UAS: %d%%", mataKuliah.getBobotUAS()));
+            // Set ikon mata kuliah secara dinamis
+            int[] iconDrawables = {
+                    R.drawable.ic_book,
+            };
+            Random random = new Random();
+            int randomIcon = iconDrawables[random.nextInt(iconDrawables.length)];
+            ivMatkulIcon.setImageResource(randomIcon);
+
+            // Catatan: Anda perlu membuat resource ic_laptop, ic_code, ic_flask, ic_math, ic_globe
+            // Jika tidak, error linking akan terjadi.
         }
     }
 
-    public interface OnItemClickCallback { void onItemClicked(MataKuliah data); }
-    public interface OnItemLongClickCallback { void onItemLongClicked(MataKuliah data); }
+    public interface OnItemClickCallback {
+        void onItemClicked(MataKuliah mataKuliah);
+    }
+
+    // ⬅️ INTERFACE UNTUK LONG CLICK
+    public interface OnItemLongClickCallback {
+        void onItemLongClicked(MataKuliah mataKuliah);
+    }
 }

@@ -18,12 +18,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.akademika.R;
 import com.example.akademika.data.local.entity.MataKuliah;
 import com.example.akademika.ui.MainActivity;
-import com.example.akademika.ui.dashboard.MataKuliahAdapter;
 import com.example.akademika.ui.dashboard.TambahMataKuliahDialogFragment;
 import com.example.akademika.viewmodel.DashboardViewModel;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+
 import java.util.ArrayList;
+
+// 🟢 PERBAIKAN IMPORT ADAPTER: Sesuaikan package yang benar
+import com.example.akademika.ui.matakuliah.MataKuliahAdapter;
 
 public class DaftarMataKuliahFragment extends Fragment {
 
@@ -48,11 +51,13 @@ public class DaftarMataKuliahFragment extends Fragment {
         rvMataKuliah.setLayoutManager(new LinearLayoutManager(getContext()));
         rvMataKuliah.setAdapter(adapter);
 
+        // ViewModel seharusnya sudah di-define di level Activity untuk efisiensi
         dashboardViewModel = new ViewModelProvider(this).get(DashboardViewModel.class);
 
         // Menangani klik biasa untuk navigasi ke detail
         adapter.setOnItemClickCallback(data -> {
             if (getActivity() instanceof MainActivity) {
+                // Catatan: Pastikan MainActivity memiliki method navigateToDetailFragment(MataKuliah)
                 ((MainActivity) getActivity()).navigateToDetailFragment(data);
             }
         });
@@ -60,6 +65,7 @@ public class DaftarMataKuliahFragment extends Fragment {
         // Menangani klik lama untuk menampilkan opsi Edit & Hapus
         adapter.setOnItemLongClickCallback(this::showEditDeleteDialog);
 
+        // Observasi LiveData Mata Kuliah dari API
         dashboardViewModel.getAllMataKuliah().observe(getViewLifecycleOwner(), mataKuliahs -> {
             if (mataKuliahs != null && !mataKuliahs.isEmpty()) {
                 adapter.setListMataKuliah(mataKuliahs);
@@ -73,27 +79,28 @@ public class DaftarMataKuliahFragment extends Fragment {
         });
 
         fabAdd.setOnClickListener(v -> {
+            // Membuka dialog untuk Tambah Mata Kuliah
             new TambahMataKuliahDialogFragment().show(getParentFragmentManager(), "TambahDialog");
         });
 
         toolbar.setNavigationOnClickListener(v -> getParentFragmentManager().popBackStack());
     }
 
-    // Metode baru untuk menampilkan dialog opsi
+    // Metode untuk menampilkan dialog opsi Edit & Hapus
     private void showEditDeleteDialog(MataKuliah mataKuliah) {
         final CharSequence[] options = {"Edit", "Hapus", "Batal"};
         AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
         builder.setTitle("Pilih Aksi untuk:\n" + mataKuliah.getNamaMataKuliah());
         builder.setItems(options, (dialog, item) -> {
             if (options[item].equals("Edit")) {
-                // Buka dialog edit
+                // Opsi Edit
                 TambahMataKuliahDialogFragment editDialog = new TambahMataKuliahDialogFragment();
                 Bundle bundle = new Bundle();
                 bundle.putSerializable(TambahMataKuliahDialogFragment.KEY_MATAKULIAH, mataKuliah);
                 editDialog.setArguments(bundle);
                 editDialog.show(getParentFragmentManager(), "EditDialog");
             } else if (options[item].equals("Hapus")) {
-                // Tampilkan dialog konfirmasi hapus
+                // Opsi Hapus
                 new AlertDialog.Builder(requireContext())
                         .setTitle("Konfirmasi Hapus")
                         .setMessage("Apakah Anda yakin ingin menghapus jadwal '" + mataKuliah.getNamaMataKuliah() + "'?")

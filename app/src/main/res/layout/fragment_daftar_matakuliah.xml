@@ -4,14 +4,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
+    android:background="@color/background_gray"
     tools:context=".ui.matakuliah.DaftarMataKuliahFragment">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/header_gradient_background"
+        android:background="@color/orange_primary"
         android:fitsSystemWindows="true"
         app:elevation="4dp">
 
@@ -46,11 +46,18 @@
         android:visibility="gone"
         tools:visibility="visible">
 
+        <ImageView
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:src="@drawable/ic_add_box"
+            app:tint="@color/gray_todo"
+            android:layout_marginBottom="16dp"/>
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Belum ada mata kuliah"
-            android:textColor="@color/bright_text_primary"
+            android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold"/>
 
@@ -58,7 +65,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Tekan tombol + untuk memulai"
-            android:textColor="@color/bright_text_secondary"/>
+            android:textColor="@color/text_secondary"/>
     </LinearLayout>
 
 
@@ -69,8 +76,8 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="16dp"
         android:contentDescription="Tambah Mata Kuliah Baru"
-        app:backgroundTint="?attr/colorPrimary"
+        app:backgroundTint="@color/orange_primary"
         app:srcCompat="@drawable/ic_add"
-        app:tint="@android:color/white" />
+        app:tint="@color/white" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

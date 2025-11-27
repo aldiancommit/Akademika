@@ -4,14 +4,15 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
+    android:background="@color/background_gray"
     tools:context=".ui.detail.DetailTugasFragment">
 
+    <!-- APP BAR HEADER -->
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/header_gradient_background"
+        android:background="@color/orange_primary"
         android:fitsSystemWindows="true"
         app:elevation="4dp">
 
@@ -37,24 +38,25 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <!-- CARD 1: JUDUL DAN DEADLINE TUGAS -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/glass_card_bg"
+                app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="@color/glass_card_stroke">
+                app:cardElevation="4dp"
+                app:strokeWidth="0dp">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="16dp">
+
                     <TextView
                         android:id="@+id/detail_tugas_nama"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/bright_text_primary"
+                        android:textColor="@color/text_primary"
                         android:textSize="24sp"
                         android:textStyle="bold"
                         tools:text="Laporan Praktikum Modul 5" />
@@ -66,9 +68,9 @@
                         android:layout_marginTop="8dp"
                         android:drawablePadding="8dp"
                         android:gravity="center_vertical"
-                        android:textColor="@color/bright_text_secondary"
+                        android:textColor="@color/text_secondary"
                         app:drawableStartCompat="@drawable/ic_calendar"
-                        app:drawableTint="@color/bright_text_secondary"
+                        app:drawableTint="@color/orange_primary"
                         tools:text="25-10-2025" />
 
                     <TextView
@@ -83,15 +85,15 @@
             </com.google.android.material.card.MaterialCardView>
 
 
+            <!-- CARD 2: UPDATE PROGRES -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/glass_card_bg"
+                app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="@color/glass_card_stroke">
+                app:cardElevation="4dp"
+                app:strokeWidth="0dp">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -102,22 +104,26 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Update Progres"
-                        android:textColor="@color/bright_text_primary"
+                        android:textColor="@color/text_primary"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
+                    <!-- CHIP GROUP STATUS -->
                     <com.google.android.material.chip.ChipGroup
                         android:id="@+id/chip_group_status_detail"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         app:singleSelection="true">
+
+                        <!-- Catatan: Warna Chip diatur oleh Theme/Style/Adapter, tetapi ini hanya definisinya -->
                         <com.google.android.material.chip.Chip style="@style/Widget.MaterialComponents.Chip.Choice" android:id="@+id/chip_todo_detail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="To-Do"/>
                         <com.google.android.material.chip.Chip style="@style/Widget.MaterialComponents.Chip.Choice" android:id="@+id/chip_on_progress_detail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="On Progress"/>
                         <com.google.android.material.chip.Chip style="@style/Widget.MaterialComponents.Chip.Choice" android:id="@+id/chip_submitted_detail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Submitted"/>
                         <com.google.android.material.chip.Chip style="@style/Widget.MaterialComponents.Chip.Choice" android:id="@+id/chip_graded_detail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Graded"/>
                     </com.google.android.material.chip.ChipGroup>
 
+                    <!-- INPUT NILAI -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/layout_input_nilai_detail"
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -125,8 +131,8 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:visibility="gone"
-                        android:textColorHint="@color/bright_text_secondary"
-                        app:boxStrokeColor="@color/bright_accent"
+                        android:textColorHint="@color/text_secondary"
+                        app:boxStrokeColor="@color/orange_primary"
                         tools:visibility="visible">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_input_nilai_detail"
@@ -134,20 +140,20 @@
                             android:layout_height="wrap_content"
                             android:hint="Masukkan Nilai (0-100)"
                             android:inputType="number"
-                            android:textColor="@color/bright_text_primary"/>
+                            android:textColor="@color/text_primary"/>
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- CARD 3: CATATAN -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/glass_card_bg"
+                app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="0dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="@color/glass_card_stroke">
+                app:cardElevation="4dp"
+                app:strokeWidth="0dp">
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -158,8 +164,8 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        app:boxStrokeColor="?attr/colorPrimary"
-                        android:textColorHint="@color/bright_text_secondary"
+                        app:boxStrokeColor="@color/orange_primary"
+                        android:textColorHint="@color/text_secondary"
                         android:hint="Catatan Tugas">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/et_catatan"
@@ -167,11 +173,12 @@
                             android:layout_height="wrap_content"
                             android:gravity="top"
                             android:minLines="4"
-                            android:textColor="@color/bright_text_primary"/>
+                            android:textColor="@color/text_primary"/>
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- TOMBOL SIMPAN -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_simpan_detail_tugas"
                 android:layout_width="match_parent"

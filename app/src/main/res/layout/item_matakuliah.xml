@@ -10,29 +10,58 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?android:attr/selectableItemBackground"
-    app:cardBackgroundColor="@color/glass_card_bg"
+    app:cardBackgroundColor="@color/white"
     app:cardCornerRadius="16dp"
-    app:cardElevation="0dp"
-    app:strokeWidth="1dp"
-    app:strokeColor="@color/glass_card_stroke">
+    app:cardElevation="6dp"
+    app:strokeWidth="0dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="16dp">
 
+        <ImageView
+            android:id="@+id/item_iv_matkul_icon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_circle_icon_accent"
+            android:padding="8dp"
+            android:src="@drawable/ic_book"
+            app:tint="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            android:contentDescription="Ikon Mata Kuliah" />
+
         <TextView
             android:id="@+id/item_tv_nama_matkul"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
             android:layout_marginEnd="8dp"
-            android:textColor="@color/bright_text_primary"
+            android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/item_chip_sks"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toEndOf="@id/item_iv_matkul_icon"
+            app:layout_constraintTop_toTopOf="@id/item_iv_matkul_icon"
+            app:layout_constraintBottom_toTopOf="@id/item_tv_dosen"
             tools:text="Pemrograman Mobile" />
+
+        <TextView
+            android:id="@+id/item_tv_dosen"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:drawablePadding="6dp"
+            android:gravity="center_vertical"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            app:drawableStartCompat="@drawable/ic_person"
+            app:drawableTint="@color/gray_todo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/item_iv_matkul_icon"
+            app:layout_constraintTop_toBottomOf="@id/item_tv_nama_matkul"
+            tools:text="Dr. Anita Ahmad Kasim, S.Kom., M.Cs" />
 
         <com.google.android.material.chip.Chip
             android:id="@+id/item_chip_sks"
@@ -42,7 +71,7 @@
             android:clickable="false"
             android:focusable="false"
             android:textColor="@color/white"
-            app:chipBackgroundColor="?attr/colorPrimary"
+            app:chipBackgroundColor="@color/orange_primary"
             app:chipIcon="@drawable/ic_sks"
             app:chipIconSize="16dp"
             app:chipIconTint="@color/white"
@@ -50,78 +79,67 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:text="3 SKS" />
 
-        <com.google.android.material.divider.MaterialDivider
-            android:id="@+id/item_divider1"
+        <LinearLayout
+            android:id="@+id/item_layout_time_room"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:dividerColor="@color/glass_card_stroke"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/item_tv_nama_matkul" />
-
-        <TextView
-            android:id="@+id/item_tv_ruang"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:drawablePadding="8dp"
+            android:orientation="horizontal"
+            android:layout_marginTop="16dp"
             android:gravity="center_vertical"
-            android:textColor="@color/bright_text_secondary"
-            app:drawableStartCompat="@drawable/ic_ruang"
-            app:drawableTint="?attr/colorPrimary"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/item_divider1"
-            tools:text="F. 0.7" />
-
-        <TextView
-            android:id="@+id/item_tv_dosen"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:drawablePadding="8dp"
-            android:gravity="center_vertical"
-            android:textColor="@color/bright_text_secondary"
-            app:drawableStartCompat="@drawable/ic_dosen"
-            app:drawableTint="?attr/colorPrimary"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/item_tv_ruang"
-            tools:text="Dr. Anita Ahmad Kasim, S.Kom., M.Cs" />
-
-        <TextView
-            android:id="@+id/item_tv_waktu"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:drawablePadding="8dp"
-            android:gravity="center_vertical"
-            android:textColor="@color/bright_text_secondary"
-            app:drawableStartCompat="@drawable/ic_waktu"
-            app:drawableTint="?attr/colorPrimary"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/item_tv_dosen"
-            tools:text="Senin, 13:00 - 14:00" />
+            android:background="@drawable/bg_rounded_light_gray"
+            android:paddingVertical="10dp"
+            android:paddingHorizontal="12dp">
+
+            <TextView
+                android:id="@+id/item_tv_waktu"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:drawablePadding="8dp"
+                android:gravity="center_vertical"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:drawableStartCompat="@drawable/ic_access_time"
+                app:drawableTint="@color/orange_primary"
+                tools:text="Senin, 13:00 - 14:00" />
+
+            <TextView
+                android:id="@+id/item_tv_ruang"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:drawablePadding="8dp"
+                android:gravity="center_vertical"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:drawableStartCompat="@drawable/ic_location_on"
+                app:drawableTint="@color/orange_primary"
+                tools:text="F. 0.7" />
+        </LinearLayout>
 
         <com.google.android.material.divider.MaterialDivider
             android:id="@+id/item_divider2"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            app:dividerColor="@color/glass_card_stroke"
+            android:layout_marginTop="16dp"
+            app:dividerColor="@color/background_gray"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/item_tv_waktu" />
+            app:layout_constraintTop_toBottomOf="@id/item_layout_time_room" />
 
         <TextView
             android:id="@+id/item_label_bobot"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="Bobot Penilaian"
-            android:textColor="@color/bright_text_secondary"
-            android:textSize="12sp"
+            android:layout_marginTop="16dp"
+            android:text="Distribusi Penilaian"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/item_divider2" />
@@ -130,68 +148,77 @@
             android:id="@+id/item_progress_bar_container"
             android:layout_width="0dp"
             android:layout_height="8dp"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="8dp"
             android:orientation="horizontal"
             android:weightSum="100"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/item_label_bobot">
+            app:layout_constraintTop_toBottomOf="@id/item_label_bobot"
+            android:background="@drawable/bg_rounded_light_gray"
+            android:clipToPadding="true">
 
             <View
                 android:id="@+id/item_progress_tugas"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:background="#4CAF50" /> <View
-            android:id="@+id/item_progress_uts"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="#2196F3" /> <View
-            android:id="@+id/item_progress_uas"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:background="#F44336" /> </LinearLayout>
+                android:layout_weight="1"  android:background="@color/green_success" />
+            <View
+                android:id="@+id/item_progress_uts"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"  android:background="@color/blue_submitted" />
+            <View
+                android:id="@+id/item_progress_uas"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"  android:background="@color/orange_primary_dark" />
+        </LinearLayout>
 
-        <TextView
-            android:id="@+id/item_tv_bobot_tugas"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:drawablePadding="4dp"
-            android:gravity="center_vertical"
-            android:textColor="@color/bright_text_secondary"
-            android:textSize="12sp"
-            app:drawableStartCompat="@drawable/ic_circle_green"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/item_progress_bar_container"
-            tools:text="Tugas: 20%" />
-        <TextView
-            android:id="@+id/item_tv_bobot_uts"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:drawablePadding="4dp"
-            android:gravity="center_vertical"
-            android:textColor="@color/bright_text_secondary"
-            android:textSize="12sp"
-            app:drawableStartCompat="@drawable/ic_circle_blue"
-            app:layout_constraintBottom_toBottomOf="@id/item_tv_bobot_tugas"
-            app:layout_constraintStart_toEndOf="@id/item_tv_bobot_tugas"
-            app:layout_constraintTop_toTopOf="@id/item_tv_bobot_tugas"
-            tools:text="UTS: 30%" />
-        <TextView
-            android:id="@+id/item_tv_bobot_uas"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:drawablePadding="4dp"
-            android:gravity="center_vertical"
-            android:textColor="@color/bright_text_secondary"
-            android:textSize="12sp"
-            app:drawableStartCompat="@drawable/ic_circle_red"
-            app:layout_constraintBottom_toBottomOf="@id/item_tv_bobot_uts"
-            app:layout_constraintStart_toEndOf="@id/item_tv_bobot_uts"
-            app:layout_constraintTop_toTopOf="@id/item_tv_bobot_uts"
-            tools:text="UAS: 50%" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/item_progress_bar_container">
+
+            <TextView
+                android:id="@+id/item_tv_bobot_tugas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:drawablePadding="6dp"
+                android:gravity="center_vertical"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                app:drawableStartCompat="@drawable/ic_circle_small"
+                app:drawableTint="@color/green_success"
+                tools:text="Tugas: 20%" />
+            <TextView
+                android:id="@+id/item_tv_bobot_uts"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:drawablePadding="6dp"
+                android:gravity="center_vertical"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                app:drawableStartCompat="@drawable/ic_circle_small"
+                app:drawableTint="@color/blue_submitted"
+                tools:text="UTS: 30%" />
+            <TextView
+                android:id="@+id/item_tv_bobot_uas"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="6dp"
+                android:gravity="center_vertical"
+                android:textColor="@color/text_secondary"
+                android:textSize="12sp"
+                app:drawableStartCompat="@drawable/ic_circle_small"
+                app:drawableTint="@color/orange_primary_dark"
+                tools:text="UAS: 50%" />
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

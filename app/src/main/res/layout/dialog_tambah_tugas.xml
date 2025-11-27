@@ -4,26 +4,51 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:padding="24dp"
+    android:background="@color/white"> <TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Tambah Tugas Baru"
+    android:textSize="20sp"
+    android:textStyle="bold"
+    android:textColor="@color/text_primary"
+    android:layout_marginBottom="16dp"/>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Tambah Tugas Baru"
-        android:textSize="20sp"
+        android:text="Pilih Mata Kuliah:"
+        android:textSize="14sp"
         android:textStyle="bold"
-        android:layout_marginBottom="16dp"/>
+        android:textColor="@color/text_primary"/>
 
-    <com.google.android.material.textfield.TextInputLayout
+    <androidx.appcompat.widget.AppCompatSpinner
+        android:id="@+id/spinner_matakuliah"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        android:layout_marginTop="8dp"
+        android:padding="12dp"
+        android:background="@drawable/bg_spinner_border" />
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/background_gray"
+        android:layout_marginTop="16dp"/>
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        app:boxStrokeColor="@color/orange_primary"
+        android:hint="Nama Tugas">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/et_nama_tugas"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Nama Tugas (Contoh: Kuis 1, UTS)" />
+            android:inputType="textCapSentences"
+            android:textColor="@color/text_primary"/>
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.button.MaterialButton
@@ -31,35 +56,34 @@
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:paddingVertical="16dp"
+        android:layout_marginTop="16dp"
+        android:paddingVertical="14dp"
         android:text="Pilih Tanggal Deadline"
         android:textAlignment="viewStart"
-        android:textColor="?android:attr/textColorPrimary"
+        android:textColor="@color/text_primary"
         app:icon="@drawable/ic_calendar"
         app:iconGravity="end"
-        app:iconTint="?android:attr/textColorSecondary" />
-
-    <LinearLayout
+        app:iconTint="@color/orange_primary"
+        app:strokeColor="@color/background_gray" /> <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:layout_marginTop="24dp"
         android:gravity="end">
-
         <Button
             android:id="@+id/btn_batal_tugas"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Batal"
+            android:textColor="@color/text_secondary"
             style="@style/Widget.MaterialComponents.Button.TextButton"/>
-
         <Button
             android:id="@+id/btn_simpan_tugas"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:text="Simpan"/>
+            android:text="Simpan"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/orange_primary"/>
     </LinearLayout>
-
 </LinearLayout>

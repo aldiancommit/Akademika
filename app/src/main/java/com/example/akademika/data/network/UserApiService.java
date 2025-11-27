@@ -11,12 +11,8 @@ import retrofit2.http.Query;
 public interface UserApiService {
     @POST("users")
     Call<User> registerUser(@Body User user);
-
-    // Simulasi Login dengan Filter Username & Password
     @GET("users")
     Call<List<User>> login(@Query("username") String username, @Query("password") String password);
-
-    // Cek User Exist
     @GET("users")
     Call<List<User>> getUserByUsername(@Query("username") String username);
 }

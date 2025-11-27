@@ -19,14 +19,12 @@ public class DetailMataKuliahViewModel extends AndroidViewModel {
     public LiveData<List<Tugas>> getTugasForMataKuliah(String idMataKuliah) {
         return mRepository.getTugasForMataKuliah(idMataKuliah);
     }
-    /**
-     * Metode pembungkus (wrapper) untuk menyimpan tugas baru.
-     * UI akan memanggil metode ini saat pengguna menambahkan tugas baru.
-     * @param tugas Objek Tugas yang akan disimpan ke database.
-     */
-    public void insertTugas(Tugas tugas) {
-        mRepository.insertTugas(tugas);
+
+    // Menggunakan SimpleCallback untuk signaling
+    public void insertTugas(Tugas tugas, AkademikaRepository.SimpleCallback callback) {
+        mRepository.insertTugas(tugas, callback);
     }
+
     public void updateTugas(Tugas tugas) {
         mRepository.updateTugas(tugas);
     }
